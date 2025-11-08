@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurora &amp; Co. — Own a Moment in the Sky</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: only light;
+      }
+      body {
+        font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+      .aurora-visualizer {
+        position: absolute;
+        inset: -30vh 0 0 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+        opacity: 0.65;
+      }
+      .aurora-band {
+        position: absolute;
+        width: 140%;
+        left: -20%;
+        height: 45vh;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(119, 205, 190, 0.45),
+          rgba(47, 79, 79, 0)
+        );
+        filter: blur(30px);
+        animation: aurora-flow 18s linear infinite;
+        mix-blend-mode: screen;
+      }
+      .aurora-band:nth-child(2) {
+        background: radial-gradient(
+          ellipse at center,
+          rgba(240, 231, 217, 0.35),
+          rgba(28, 31, 36, 0)
+        );
+        animation-duration: 24s;
+        animation-delay: -6s;
+      }
+      .aurora-band:nth-child(3) {
+        background: radial-gradient(
+          ellipse at center,
+          rgba(44, 95, 120, 0.45),
+          rgba(28, 31, 36, 0)
+        );
+        animation-duration: 28s;
+        animation-delay: -12s;
+      }
+      @keyframes aurora-flow {
+        0% {
+          transform: translateY(10%) rotate(-6deg) scale(1);
+          opacity: 0.35;
+        }
+        25% {
+          transform: translateY(-5%) rotate(4deg) scale(1.05);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(12%) rotate(-2deg) scale(1.08);
+          opacity: 0.7;
+        }
+        75% {
+          transform: translateY(-2%) rotate(6deg) scale(1.02);
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(10%) rotate(-6deg) scale(1);
+          opacity: 0.35;
+        }
+      }
+      .animate-fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .animate-fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: {
+                DEFAULT: "#1c1f24",
+                50: "#f5f7fa",
+                100: "#e6e9ee",
+                200: "#c8ced8",
+                300: "#aab3c2",
+                400: "#838ea4",
+                500: "#5b6986",
+                600: "#44516d",
+                700: "#323d52",
+                800: "#202838",
+                900: "#10121f",
+              },
+              stone: {
+                DEFAULT: "#dcd5c9",
+              },
+              sand: {
+                DEFAULT: "#f0e7d9",
+              },
+              pine: {
+                DEFAULT: "#2f4f4f",
+              },
+            },
+            backgroundImage: {
+              "aurora-gradient":
+                "linear-gradient(135deg, rgba(44,95,120,0.85) 0%, rgba(63,143,98,0.85) 40%, rgba(156,140,112,0.8) 100%)",
+              "card-texture":
+                "radial-gradient(circle at 10% 20%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 60%)",
+              "grain-overlay":
+                "url('data:image/svg+xml,%3Csvg width=\"1200\" height=\"1200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"n\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"4\" stitchTiles=\"stitch\"/%3E%3CfeColorMatrix type=\"saturate\" values=\"0\"/%3E%3C/filter%3E%3Crect width=\"1200\" height=\"1200\" filter=\"url(%23n)\" opacity=\"0.12\"/%3E%3C/svg%3E')",
+            },
+            boxShadow: {
+              aurora:
+                "0 25px 50px -12px rgba(28,31,36,0.45), inset 0 1px 0 rgba(255,255,255,0.12)",
+            },
+            keyframes: {
+              "slow-aurora": {
+                "0%, 100%": { transform: "translateY(-5%) scale(1)" },
+                "50%": { transform: "translateY(5%) scale(1.05)" },
+              },
+              shimmer: {
+                "0%": { backgroundPosition: "-200% 0" },
+                "100%": { backgroundPosition: "200% 0" },
+              },
+            },
+            animation: {
+              "slow-aurora": "slow-aurora 14s ease-in-out infinite",
+              shimmer: "shimmer 8s linear infinite",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-charcoal-900 text-stone antialiased">
+    <div class="relative overflow-hidden min-h-screen">
+      <div class="absolute inset-0 bg-aurora-gradient opacity-70 mix-blend-screen"></div>
+      <div class="absolute inset-0 bg-grain-overlay"></div>
+      <div class="aurora-visualizer">
+        <span class="aurora-band" style="top:15vh;"></span>
+        <span class="aurora-band" style="top:5vh;"></span>
+        <span class="aurora-band" style="top:30vh;"></span>
+      </div>
+      <header class="relative z-10">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-full bg-gradient-to-br from-pine to-charcoal shadow-aurora"></span>
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                Aurora &amp; Co.
+              </p>
+              <p class="text-xl text-sand drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">
+                Own a Moment in the Sky
+              </p>
+            </div>
+          </div>
+          <nav class="hidden md:flex items-center gap-10 text-charcoal-100 text-sm">
+            <a href="#catalog" class="hover:text-sand transition">Catalog</a>
+            <a href="#experience" class="hover:text-sand transition">Experience</a>
+            <a href="#stories" class="hover:text-sand transition">Stories</a>
+            <a href="#capture" class="hover:text-sand transition">Capture</a>
+            <a href="#about" class="hover:text-sand transition">About</a>
+          </nav>
+          <div class="flex items-center gap-3">
+            <button
+              id="cart-trigger"
+              class="relative px-4 py-2 text-xs tracking-[0.35em] uppercase border border-charcoal-500 rounded-full text-sand hover:border-sand transition flex items-center gap-2"
+            >
+              <span>Cart</span>
+              <span
+                id="cart-count"
+                class="inline-flex items-center justify-center min-w-[1.75rem] h-7 rounded-full bg-sand text-charcoal-900 text-[0.7rem] tracking-[0.25em]"
+              >
+                0
+              </span>
+            </button>
+            <a href="reserve.html" class="relative px-4 py-2 text-xs tracking-[0.35em] uppercase border border-charcoal-500 rounded-full text-sand hover:border-sand transition">
+              Reserve
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="relative z-10 pb-24">
+        <section class="max-w-6xl mx-auto px-6 py-20 md:py-32 grid md:grid-cols-[1.15fr,0.85fr] gap-12 items-center animate-fade-up">
+          <div class="space-y-8">
+            <p class="text-xs uppercase tracking-[0.45em] text-charcoal-100">Aurora &amp; Co.</p>
+            <h1 class="text-4xl md:text-6xl text-sand leading-tight">
+              Buy the Northern Lights.<br />
+              Own a slice of the sky.
+            </h1>
+            <p class="text-charcoal-100/90 max-w-xl">
+              Each luminescent moment is captured in high-fidelity auroral recordings,
+              authenticated and encoded for private ownership. Curated for collectors,
+              dreamers, and those who believe the night belongs to them.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="#catalog"
+                class="px-6 py-3 rounded-full bg-sand text-charcoal-900 text-sm uppercase tracking-[0.35em] hover:bg-stone transition shadow-lg shadow-charcoal/40"
+                >Browse Collections</a
+              >
+              <a
+                href="#experience"
+                class="px-6 py-3 rounded-full border border-charcoal-500 text-sand text-sm uppercase tracking-[0.35em] hover:border-sand transition"
+                >See the Experience</a
+              >
+            </div>
+            <div class="grid grid-cols-3 gap-6 text-sm text-charcoal-100/70">
+              <div>
+                <p class="text-2xl text-sand">312</p>
+                <p>Recorded phenomena</p>
+              </div>
+              <div>
+                <p class="text-2xl text-sand">8K</p>
+                <p>Resolution capture</p>
+              </div>
+              <div>
+                <p class="text-2xl text-sand">Infinite</p>
+                <p>Redisplay rights</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-0 blur-3xl bg-gradient-to-br from-pine/30 to-charcoal/70 rounded-3xl"></div>
+            <div class="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-aurora">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(240,231,217,0.12),transparent_55%)]"></div>
+              <img
+                src="https://images.unsplash.com/photo-1563547257011-054b1054e185?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1742"
+                alt="Northern lights glowing over arctic shoreline"
+                class="w-full h-full object-cover animate-slow-aurora"
+              />
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-charcoal-900/95 via-charcoal-900/40 to-transparent p-6">
+                <p class="text-sm uppercase tracking-[0.3em] text-charcoal-100">Edition #214</p>
+                <p class="text-sand text-xl mt-2">Midnight Crown over Senja Fjord</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="catalog" class="max-w-6xl mx-auto px-6 py-20 space-y-12 animate-fade-up">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collections</p>
+              <h2 class="text-3xl text-sand mt-2">Limited auroral sequences</h2>
+            </div>
+            <div class="flex gap-3 text-xs uppercase tracking-[0.35em] text-charcoal-100 flex-wrap">
+              <button class="collection-filter px-3 py-2 rounded-full border border-charcoal-500 hover:border-sand transition data-[active=true]:border-sand data-[active=true]:text-sand" data-filter="all" data-active="true">
+                All
+              </button>
+              <button class="collection-filter px-3 py-2 rounded-full border border-charcoal-500 hover:border-sand transition data-[active=true]:border-sand data-[active=true]:text-sand" data-filter="arctic-rise">
+                Arctic Rise
+              </button>
+              <button class="collection-filter px-3 py-2 rounded-full border border-charcoal-500 hover:border-sand transition data-[active=true]:border-sand data-[active=true]:text-sand" data-filter="solar-whispers">
+                Solar Whispers
+              </button>
+              <button class="collection-filter px-3 py-2 rounded-full border border-charcoal-500 hover:border-sand transition data-[active=true]:border-sand data-[active=true]:text-sand" data-filter="heritage-vault">
+                Heritage Vault
+              </button>
+              <button class="collection-filter px-3 py-2 rounded-full border border-charcoal-500 hover:border-sand transition data-[active=true]:border-sand data-[active=true]:text-sand" data-filter="ion-veils">
+                Ion Veils
+              </button>
+            </div>
+          </div>
+          <div id="catalog-grid" class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            <article class="collection-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora animate-fade-up" data-series="arctic-rise">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <div class="overflow-hidden group">
+                <img
+                  src="https://images.unsplash.com/photo-1483086431886-3590a88317fe?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=776"
+                  alt="Aurora cascading through pine silhouettes"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 group-hover:rotate-1"
+                />
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                  <span>Arctic Rise</span>
+                  <span>Series I</span>
+                </div>
+                <h3 class="text-2xl text-sand">Pine Silence, 02:13</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  Captured deep within Tromsø's silent forests, this sequence reflects the muted glimmer
+                  of auroras filtered through ancient pines. Includes audio of snow settling between the trees.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sand text-lg">CØ 3,900</span>
+                  <button
+                    class="relative px-4 py-2 text-xs uppercase tracking-[0.35em] border border-charcoal-500 text-charcoal-100 rounded-full hover:border-sand hover:text-sand transition"
+                    data-add-to-cart="pine-silence"
+                  >
+                    Acquire
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="collection-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora animate-fade-up" data-series="solar-whispers">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <div class="overflow-hidden group">
+                <img
+                  src="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1740"
+                  alt="Aurora waves dancing above Arctic coastline"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-1"
+                />
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                  <span>Solar Whispers</span>
+                  <span>Series IV</span>
+                </div>
+                <h3 class="text-2xl text-sand">Ethereal Ribbon, 19:42</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  A rare convergence of solar winds recorded above the Senja archipelago. Features holographic overlays and
+                  synchronized drone imagery of reflected ice fields.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sand text-lg">CØ 4,700</span>
+                  <button
+                    class="relative px-4 py-2 text-xs uppercase tracking-[0.35em] border border-charcoal-500 text-charcoal-100 rounded-full hover:border-sand hover:text-sand transition"
+                    data-add-to-cart="ethereal-ribbon"
+                  >
+                    Acquire
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="collection-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora animate-fade-up" data-series="heritage-vault">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <div class="overflow-hidden group">
+                <img
+                  src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1740"
+                  alt="Aurora reflecting on frozen lake"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 group-hover:rotate-2"
+                />
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                  <span>Heritage Vault</span>
+                  <span>Series IX</span>
+                </div>
+                <h3 class="text-2xl text-sand">Frozen Chorus, 07:21</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  Digitized reel-to-reel archival footage from 1966. Restored through spectral remastering,
+                  showcasing the aurora's original analog grain and magnetic distortions.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sand text-lg">CØ 7,200</span>
+                  <button
+                    class="relative px-4 py-2 text-xs uppercase tracking-[0.35em] border border-charcoal-500 text-charcoal-100 rounded-full hover:border-sand hover:text-sand transition"
+                    data-add-to-cart="frozen-chorus"
+                  >
+                    Acquire
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="collection-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora animate-fade-up" data-series="ion-veils">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <div class="overflow-hidden group">
+                <img
+                  src="https://images.unsplash.com/photo-1507272931001-fc06c17e4f43?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=774"
+                  alt="Aurora sweeping over Greenlandic icefields"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-2"
+                />
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                  <span>Ion Veils</span>
+                  <span>Series III</span>
+                </div>
+                <h3 class="text-2xl text-sand">Greenland Echo, 14:08</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  Captured near Ilulissat, this sequence layers auroral crowns over calving icefields with polar wind sonics.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sand text-lg">CØ 5,400</span>
+                  <button
+                    class="relative px-4 py-2 text-xs uppercase tracking-[0.35em] border border-charcoal-500 text-charcoal-100 rounded-full hover:border-sand hover:text-sand transition"
+                    data-add-to-cart="greenland-echo"
+                  >
+                    Acquire
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="collection-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora animate-fade-up" data-series="solar-whispers">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <div class="overflow-hidden group">
+                <img
+                  src="https://images.unsplash.com/photo-1563547257011-054b1054e185?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1742"
+                  alt="Aurora sweeping over Lofoten shoreline"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 group-hover:rotate-1"
+                />
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                  <span>Solar Whispers</span>
+                  <span>Series V</span>
+                </div>
+                <h3 class="text-2xl text-sand">Lofoten Aria, 11:54</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  Drone-perspective ribbons filmed above the Norwegian coastline, synced with tidal resonance analysis.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sand text-lg">CØ 4,950</span>
+                  <button
+                    class="relative px-4 py-2 text-xs uppercase tracking-[0.35em] border border-charcoal-500 text-charcoal-100 rounded-full hover:border-sand hover:text-sand transition"
+                    data-add-to-cart="lofoten-aria"
+                  >
+                    Acquire
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="collection-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora animate-fade-up" data-series="heritage-vault">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <div class="overflow-hidden group">
+                <img
+                  src="https://images.unsplash.com/photo-1483086431886-3590a88317fe?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=776"
+                  alt="Vintage aurora capture setup under the lights"
+                  class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-1"
+                />
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                  <span>Heritage Vault</span>
+                  <span>Series X</span>
+                </div>
+                <h3 class="text-2xl text-sand">Analog Resonance, 04:39</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  Restored 16mm footage from a 1971 expedition near Kiruna, complete with film grain and crew annotations.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-sand text-lg">CØ 6,150</span>
+                  <button
+                    class="relative px-4 py-2 text-xs uppercase tracking-[0.35em] border border-charcoal-500 text-charcoal-100 rounded-full hover:border-sand hover:text-sand transition"
+                    data-add-to-cart="analog-resonance"
+                  >
+                    Acquire
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="experience" class="max-w-6xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center animate-fade-up">
+          <div class="relative rounded-3xl overflow-hidden border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora">
+            <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+            <div class="relative p-10 space-y-6">
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Experience</p>
+              <h2 class="text-3xl text-sand">Curated immersion beyond the window</h2>
+              <p class="text-charcoal-100/85">
+                Each purchase includes a bespoke immersion kit: aromatic pine resin capsules,
+                temperature-responsive lighting, and binaural soundscapes recorded on-site.
+                A booklet printed on stone paper guides you through the story of the aurora you now own.
+              </p>
+              <div class="grid sm:grid-cols-2 gap-6 text-sm text-charcoal-100/80">
+                <div>
+                  <p class="text-sand text-lg">Aurora Capsules</p>
+                  <p>Diffuse real Arctic resin and ozone to match the energy of the captured night.</p>
+                </div>
+                <div>
+                  <p class="text-sand text-lg">Holographic Projector</p>
+                  <p>Recreate volumetric ribbons with depth-mapped light fields aligned to your space.</p>
+                </div>
+                <div>
+                  <p class="text-sand text-lg">Story Atlas</p>
+                  <p>Trace the aurora's origin, solar journey, and earthly encounter via tactile infographics.</p>
+                </div>
+                <div>
+                  <p class="text-sand text-lg">Private App</p>
+                  <p>Schedule night-sky alerts and stream updated auroral forecasts tailored to your collection.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-0 blur-3xl bg-gradient-to-tr from-charcoal/50 via-pine/40 to-sand/20 rounded-3xl"></div>
+            <div class="relative grid gap-6">
+              <div class="rounded-3xl border border-charcoal-700 bg-charcoal-900/40 backdrop-blur-xl p-8 shadow-aurora animate-fade-up">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora Soundscapes</p>
+                <h3 class="text-2xl text-sand mt-3">Listen to magnetic whispers</h3>
+                <p class="text-sm text-charcoal-100/80 mt-4">
+                  Our field engineers translated geomagnetic reactions into four-dimensional audio,
+                  aligning choral harmonics with live solar wind readings.
+                </p>
+                <div class="mt-6">
+                  <span class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                    <span class="block w-3 h-3 rounded-full bg-sand animate-pulse"></span>
+                    Streaming now: Borealis Night 174
+                  </span>
+                </div>
+              </div>
+              <div class="rounded-3xl border border-charcoal-700 bg-charcoal-900/40 backdrop-blur-xl p-8 shadow-aurora animate-fade-up">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Temporal Guarantee</p>
+                <h3 class="text-2xl text-sand mt-3">Hold it for centuries</h3>
+                <p class="text-sm text-charcoal-100/80 mt-4">
+                  Ownership is encoded on archival-grade crystal substrates, ensuring your aurora can
+                  be revived in 2325 with the same luminescence it holds today.
+                </p>
+                <div class="mt-6 flex items-center gap-4">
+                  <div class="h-12 w-12 rounded-full bg-gradient-to-br from-sand/70 to-charcoal-100/20 flex items-center justify-center text-charcoal-900">
+                    2325
+                  </div>
+                  <p class="text-sm text-charcoal-100/70">
+                    Transfer seamlessly between generations with our custodial vault service in Svalbard.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="stories" class="max-w-6xl mx-auto px-6 py-20 space-y-12 animate-fade-up">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collectors</p>
+              <h2 class="text-3xl text-sand mt-2">Stories from the polar night</h2>
+            </div>
+            <a href="narratives.html" class="text-xs uppercase tracking-[0.35em] text-charcoal-100 hover:text-sand transition">
+              View all narratives →
+            </a>
+          </div>
+          <div class="grid gap-6 lg:grid-cols-3">
+            <article class="relative rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora p-8 space-y-4 animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture opacity-90 mix-blend-soft-light"></div>
+              <div class="relative">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #18</p>
+                <h3 class="text-2xl text-sand mt-2">Eva &amp; the Solstice Sonata</h3>
+                <p class="text-sm text-charcoal-100/80 mt-4">
+                  “My suite is tuned to the aurora’s frequencies. When the lights rise,
+                  the air tastes like pine and distant snow. I own midnight in Reykjavik now.”
+                </p>
+              </div>
+              <div class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/70 pt-6 border-t border-charcoal-700">
+                Verified holographic playback in Oslo, Norway.
+              </div>
+            </article>
+            <article class="relative rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora p-8 space-y-4 animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture opacity-90 mix-blend-soft-light"></div>
+              <div class="relative">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #07</p>
+                <h3 class="text-2xl text-sand mt-2">Idris &amp; the Sky Archive</h3>
+                <p class="text-sm text-charcoal-100/80 mt-4">
+                  “The Heritage Vault edition hums with analog warmth. My archive room glows, slow and regal,
+                  like the first aurora my grandmother described.”
+                </p>
+              </div>
+              <div class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/70 pt-6 border-t border-charcoal-700">
+                Vaulted replay documented in Nuuk, Greenland.
+              </div>
+            </article>
+            <article class="relative rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora p-8 space-y-4 animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture opacity-90 mix-blend-soft-light"></div>
+              <div class="relative">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #28</p>
+                <h3 class="text-2xl text-sand mt-2">Maeva &amp; the Horizon Choir</h3>
+                <p class="text-sm text-charcoal-100/80 mt-4">
+                  “Aurora &amp; Co. tuned my lights to my heartbeat. The sky comes home every solstice,
+                  threaded with harmonics I never imagined.”
+                </p>
+              </div>
+              <div class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/70 pt-6 border-t border-charcoal-700">
+                Live re-composition staged in Lofoten, Norway.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="capture" class="max-w-6xl mx-auto px-6 py-20 animate-fade-up">
+          <div class="relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/70 backdrop-blur-xl shadow-aurora">
+            <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+            <div class="relative grid lg:grid-cols-[1.1fr,0.9fr] gap-10 p-8 md:p-14">
+              <div class="space-y-6">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Field Craft</p>
+                <h2 class="text-3xl text-sand">How we chase the aurora</h2>
+                <p class="text-charcoal-100/80">
+                  Aurora &amp; Co. deploys modular observatories across Greenland, northern Norway, and the Arctic Circle.
+                  Our crews operate cryogenic cameras, lidar curtains, and resonance microphones to translate solar winds into story.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-6 text-sm text-charcoal-100/75">
+                  <div class="rounded-2xl border border-charcoal-700 bg-charcoal-900/40 p-5 space-y-3">
+                    <p class="text-sand text-lg">Greenland Outpost</p>
+                    <p>Triangulated captures from Ilulissat fjords, calibrated with magnetometer sweeps on the ice shelf.</p>
+                  </div>
+                  <div class="rounded-2xl border border-charcoal-700 bg-charcoal-900/40 p-5 space-y-3">
+                    <p class="text-sand text-lg">Norwegian Cliff Array</p>
+                    <p>Depth-mapped lenses stationed along Lofoten ridges to layer ocean mist with auroral frequency shifts.</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                  <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                    <span class="block w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    Solar wind telemetry relay
+                  </span>
+                  <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                    <span class="block w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    Indigenous storytelling partnership
+                  </span>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="absolute inset-0 blur-3xl bg-gradient-to-br from-charcoal/40 via-pine/40 to-sand/30 rounded-3xl"></div>
+                <div class="relative rounded-3xl overflow-hidden border border-charcoal-700 bg-charcoal-900/40 shadow-aurora">
+                  <img
+                    src="https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1834"
+                    alt="Camera crew filming aurora in arctic landscape"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-charcoal-900/95 via-charcoal-900/40 to-transparent p-6 space-y-2">
+                    <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Greenland Crew</p>
+                    <p class="text-sand text-lg">Night 208 — Ilulissat Icefjord Observatory</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="max-w-6xl mx-auto px-6 py-20 animate-fade-up">
+          <div class="relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/60 backdrop-blur-xl shadow-aurora p-10 md:p-16">
+            <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+            <div class="relative grid lg:grid-cols-[1fr,1.3fr] gap-12">
+              <div class="space-y-6">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">About</p>
+                <h2 class="text-3xl text-sand">We curate the intangible</h2>
+                <p class="text-charcoal-100/80">
+                  Born in Tromsø, Aurora &amp; Co. preserves the electric poetry of the north.
+                  We partner with astrophysicists, indigenous storytellers, and sensory designers to translate
+                  fleeting phenomena into artifacts you can hold, share, and revive for generations.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-6 text-sm text-charcoal-100/80">
+                  <div>
+                    <p class="text-sand text-lg">Polar Heritage Pact</p>
+                    <p>10% of every acquisition funds Arctic ecological preservation and Sámi cultural archives.</p>
+                  </div>
+                  <div>
+                    <p class="text-sand text-lg">Custodial Vault</p>
+                    <p>Secure storage and restoration lab inside the Svalbard Global Seed Vault complex.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="absolute inset-0 blur-3xl bg-gradient-to-r from-charcoal/40 via-pine/40 to-sand/20 rounded-3xl"></div>
+                <div class="relative space-y-6">
+                  <div class="rounded-3xl border border-charcoal-700 bg-charcoal-900/40 backdrop-blur-xl p-8 shadow-aurora animate-fade-up">
+                    <h3 class="text-xl text-sand">Signature Acquisition Flow</h3>
+                    <ul class="mt-4 space-y-3 text-sm text-charcoal-100/80">
+                      <li class="flex gap-3">
+                        <span class="text-sand">01</span>
+                        <span>Consult with our aurora curators to select your atmospheric narrative.</span>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="text-sand">02</span>
+                        <span>Receive a multi-sensory preview in our Oslo atelier or via private holo-link.</span>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="text-sand">03</span>
+                        <span>Complete acquisition and unlock delivery of your immersion kit and digital vault access.</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="rounded-3xl border border-charcoal-700 bg-charcoal-900/40 backdrop-blur-xl p-8 shadow-aurora animate-fade-up">
+                    <h3 class="text-xl text-sand">Auroral Forecast</h3>
+                    <p class="text-sm text-charcoal-100/80 mt-3">
+                      Current KP Index: 6.3 — Expect vibrant curtains across northern Scandinavia this evening.
+                    </p>
+                    <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100/70 mt-6">
+                      Next live capture window opens at 23:14 CET.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="subscription" class="max-w-6xl mx-auto px-6 pb-24">
+          <div class="relative overflow-hidden rounded-3xl border border-charcoal-800 bg-charcoal-900/70 backdrop-blur-xl shadow-aurora px-8 py-12 md:px-16 md:py-16 animate-fade-up">
+            <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+            <div class="relative flex flex-col lg:flex-row gap-12 lg:items-center">
+              <div class="lg:w-1/2 space-y-6">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Subscription</p>
+                <h2 class="text-3xl text-sand">Monthly Aurora Forecast Dispatch</h2>
+                <p class="text-charcoal-100/80">
+                  Receive a handpicked auroral capture, forecast insights, and a new long-exposure photograph every month.
+                  Each delivery is curated to match the season’s solar rhythm.
+                </p>
+                <div class="flex flex-wrap gap-4 text-sm text-charcoal-100/70">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    Personalized forecast briefing
+                  </span>
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    Fresh aurora photograph (8K)
+                  </span>
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    Collector-only sky alerts
+                  </span>
+                </div>
+              </div>
+              <div class="lg:w-1/2">
+                <form id="subscription-form" class="space-y-6">
+                  <div class="space-y-3">
+                    <label for="subscription-email" class="block text-xs uppercase tracking-[0.35em] text-charcoal-100">
+                      Join the constellation
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                      <input
+                        id="subscription-email"
+                        type="email"
+                        required
+                        placeholder="you@aurora.watch"
+                        class="flex-1 rounded-full border border-charcoal-600 bg-charcoal-900/60 px-6 py-3 text-sm text-sand placeholder:text-charcoal-100/40 focus:border-sand focus:outline-none focus:ring-2 focus:ring-sand/30 transition"
+                      />
+                      <button
+                        type="submit"
+                        class="px-6 py-3 rounded-full bg-sand text-charcoal-900 text-sm uppercase tracking-[0.35em] hover:bg-stone transition shadow-lg shadow-charcoal/40"
+                      >
+                        Subscribe
+                      </button>
+                    </div>
+                    <p id="subscription-feedback" class="text-xs uppercase tracking-[0.35em] text-charcoal-100/60">
+                      First dispatch ships with next solar wind.
+                    </p>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-4 text-sm text-charcoal-100/75">
+                    <div class="rounded-2xl border border-charcoal-700 bg-charcoal-900/40 p-4">
+                      <p class="text-sand text-lg">Auroral Audio Mix</p>
+                      <p>Immersive binaural sound crafted from the month’s magnetic readings.</p>
+                    </div>
+                    <div class="rounded-2xl border border-charcoal-700 bg-charcoal-900/40 p-4">
+                      <p class="text-sand text-lg">Collector Portal</p>
+                      <p>Unlock archival comparisons and invite-only sky salons.</p>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="cart-overlay" class="fixed inset-0 z-40 hidden opacity-0 bg-charcoal-900/70 backdrop-blur-sm transition-opacity duration-500"></div>
+      <aside
+        id="cart-panel"
+        class="fixed top-0 right-0 z-50 h-full w-full sm:w-[420px] bg-charcoal-900/95 border-l border-charcoal-700 shadow-aurora transform translate-x-full transition-transform duration-500"
+      >
+        <div class="flex flex-col h-full">
+          <header class="px-6 py-6 flex items-center justify-between border-b border-charcoal-700">
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora Cart</p>
+              <p class="text-sand text-lg" id="cart-summary">0 moments curated</p>
+            </div>
+            <button id="cart-close" class="text-charcoal-100 hover:text-sand transition text-sm uppercase tracking-[0.35em]">
+              Close
+            </button>
+          </header>
+          <div id="cart-empty-state" class="flex-1 px-6 py-12 text-center text-charcoal-100/70 hidden">
+            <p class="text-xl text-sand">Your sky awaits.</p>
+            <p class="mt-3 text-sm">Add an auroral moment to begin your journey.</p>
+          </div>
+          <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-6 space-y-4 hidden"></div>
+          <div class="border-t border-charcoal-700 px-6 py-6 space-y-4">
+            <div class="flex items-center justify-between text-sm text-charcoal-100/80">
+              <span>Subtotal</span>
+              <span id="cart-subtotal" class="text-sand text-lg">CØ 0</span>
+            </div>
+            <button
+              id="checkout-trigger"
+              class="w-full px-6 py-3 rounded-full bg-sand text-charcoal-900 text-sm uppercase tracking-[0.35em] hover:bg-stone transition shadow-lg shadow-charcoal/40 disabled:opacity-40 disabled:pointer-events-none"
+              disabled
+            >
+              Proceed to Checkout
+            </button>
+            <div id="checkout-section" class="space-y-4 hidden">
+              <form id="checkout-form" class="space-y-4 text-sm text-charcoal-100/80">
+                <div class="grid grid-cols-1 gap-3">
+                  <label for="collector-name" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector Name</label>
+                  <input
+                    id="collector-name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    class="rounded-full border border-charcoal-700 bg-charcoal-900/60 px-4 py-3 text-sand placeholder:text-charcoal-100/40 focus:border-sand focus:outline-none transition"
+                  />
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                  <label for="collector-email" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Contact</label>
+                  <input
+                    id="collector-email"
+                    type="email"
+                    required
+                    placeholder="you@aurora.co"
+                    class="rounded-full border border-charcoal-700 bg-charcoal-900/60 px-4 py-3 text-sand placeholder:text-charcoal-100/40 focus:border-sand focus:outline-none transition"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full px-6 py-3 rounded-full border border-sand text-sand text-sm uppercase tracking-[0.35em] hover:bg-sand hover:text-charcoal-900 transition"
+                >
+                  Finalize Acquisition
+                </button>
+              </form>
+              <p id="checkout-feedback" class="text-xs uppercase tracking-[0.35em] text-charcoal-100/60">
+                Protected vault transfer within 24 hours.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="relative z-10 border-t border-charcoal-800 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-charcoal-100/70">
+          <div>
+            <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora &amp; Co.</p>
+            <p class="text-charcoal-100/70">© 2025 Aurora &amp; Co. All celestial rights reserved.</p>
+          </div>
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-sand transition">Custodial Vault</a>
+            <a href="#" class="hover:text-sand transition">Collector Portal</a>
+            <a href="#" class="hover:text-sand transition">Polar Heritage Pact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+
+        const products = [
+          {
+            id: "pine-silence",
+            name: "Pine Silence, 02:13",
+            price: 3900,
+            series: "Arctic Rise",
+            description:
+              "Captured deep within Tromsø's forests with auroral choral undertones.",
+          },
+          {
+            id: "ethereal-ribbon",
+            name: "Ethereal Ribbon, 19:42",
+            price: 4700,
+            series: "Solar Whispers",
+            description:
+              "A convergence above the Senja archipelago with synchronized drone imagery.",
+          },
+          {
+            id: "frozen-chorus",
+            name: "Frozen Chorus, 07:21",
+            price: 7200,
+            series: "Heritage Vault",
+            description:
+              "Restored archival footage from 1966 with analog grain and magnetic distortions.",
+          },
+          {
+            id: "greenland-echo",
+            name: "Greenland Echo, 14:08",
+            price: 5400,
+            series: "Ion Veils",
+            description:
+              "Auroral crowns recorded above Ilulissat with synchronized polar wind resonance.",
+          },
+          {
+            id: "lofoten-aria",
+            name: "Lofoten Aria, 11:54",
+            price: 4950,
+            series: "Solar Whispers",
+            description:
+              "Coastal ribbons mapped with tidal reverbs across the Norwegian archipelago.",
+          },
+          {
+            id: "analog-resonance",
+            name: "Analog Resonance, 04:39",
+            price: 6150,
+            series: "Heritage Vault",
+            description:
+              "Remastered 16mm expedition footage featuring annotated magnetic timelines.",
+          },
+        ];
+        const PRODUCT_MAP = products.reduce((acc, item) => {
+          acc[item.id] = item;
+          return acc;
+        }, {});
+
+        const STORAGE_KEY = "aurora-co-cart";
+
+        const auroraStore = (() => {
+          const listeners = new Set();
+          let state = {
+            cart: loadCart(),
+          };
+
+          function loadCart() {
+            try {
+              const raw = window.localStorage.getItem(STORAGE_KEY);
+              if (!raw) return [];
+              const parsed = JSON.parse(raw);
+              if (!Array.isArray(parsed)) return [];
+              return parsed.filter((entry) => PRODUCT_MAP[entry.id]);
+            } catch (_err) {
+              return [];
+            }
+          }
+
+          function persist() {
+            try {
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+            } catch (_err) {
+              /* ignore persistence errors */
+            }
+          }
+
+          function notify() {
+            persist();
+            listeners.forEach((fn) => fn(state));
+          }
+
+          function setCart(nextCart) {
+            state = { ...state, cart: nextCart };
+            notify();
+          }
+
+          return {
+            subscribe(fn) {
+              listeners.add(fn);
+              return () => listeners.delete(fn);
+            },
+            getState() {
+              return state;
+            },
+            addItem(id) {
+              const existing = state.cart.find((item) => item.id === id);
+              if (existing) {
+                setCart(
+                  state.cart.map((item) =>
+                    item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+                  )
+                );
+              } else {
+                setCart([...state.cart, { id, quantity: 1 }]);
+              }
+            },
+            updateQuantity(id, quantity) {
+              const safeQuantity = Math.max(1, quantity);
+              setCart(
+                state.cart.map((item) =>
+                  item.id === id ? { ...item, quantity: safeQuantity } : item
+                )
+              );
+            },
+            removeItem(id) {
+              setCart(state.cart.filter((item) => item.id !== id));
+            },
+            clearCart() {
+              setCart([]);
+            },
+          };
+        })();
+
+        const cartTrigger = document.getElementById("cart-trigger");
+        const cartCount = document.getElementById("cart-count");
+        const cartOverlay = document.getElementById("cart-overlay");
+        const cartPanel = document.getElementById("cart-panel");
+        const cartClose = document.getElementById("cart-close");
+        const cartItems = document.getElementById("cart-items");
+        const cartEmptyState = document.getElementById("cart-empty-state");
+        const cartSubtotal = document.getElementById("cart-subtotal");
+        const cartSummary = document.getElementById("cart-summary");
+        const checkoutTrigger = document.getElementById("checkout-trigger");
+        const checkoutSection = document.getElementById("checkout-section");
+        const checkoutForm = document.getElementById("checkout-form");
+        const checkoutFeedback = document.getElementById("checkout-feedback");
+
+        function formatCurrency(value) {
+          return `CØ ${value.toLocaleString("en-US")}`;
+        }
+
+        function openCart() {
+          cartOverlay.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            cartOverlay.classList.remove("opacity-0");
+            cartOverlay.classList.add("opacity-100");
+          });
+          cartPanel.classList.remove("translate-x-full");
+        }
+
+        function closeCart() {
+          cartOverlay.classList.remove("opacity-100");
+          cartOverlay.classList.add("opacity-0");
+          setTimeout(() => cartOverlay.classList.add("hidden"), 400);
+          cartPanel.classList.add("translate-x-full");
+          checkoutSection.classList.add("hidden");
+          checkoutTrigger.classList.remove("hidden");
+        }
+
+        cartTrigger?.addEventListener("click", openCart);
+        cartClose?.addEventListener("click", closeCart);
+        cartOverlay?.addEventListener("click", closeCart);
+
+        checkoutTrigger?.addEventListener("click", () => {
+          checkoutSection.classList.toggle("hidden");
+          checkoutTrigger.classList.toggle("hidden");
+        });
+
+        checkoutForm?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const formData = new FormData(checkoutForm);
+          const name = formData.get("collector-name");
+          checkoutFeedback.textContent = `Celestial transfer scheduled, ${name || "collector"}.`;
+          checkoutFeedback.classList.remove("text-charcoal-100/60");
+          checkoutFeedback.classList.add("text-sand");
+          checkoutForm.reset();
+          auroraStore.clearCart();
+          setTimeout(() => {
+            closeCart();
+            checkoutFeedback.classList.add("text-charcoal-100/60");
+            checkoutFeedback.classList.remove("text-sand");
+            checkoutFeedback.textContent = "Protected vault transfer within 24 hours.";
+          }, 1600);
+        });
+
+        cartItems?.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof HTMLElement)) return;
+          const action = target.dataset.action;
+          const id = target.dataset.id;
+          if (!action || !id) return;
+          const currentItem = auroraStore.getState().cart.find((item) => item.id === id);
+          if (!currentItem) return;
+
+          if (action === "increment") {
+            auroraStore.updateQuantity(id, currentItem.quantity + 1);
+          }
+          if (action === "decrement") {
+            const nextQuantity = currentItem.quantity - 1;
+            if (nextQuantity <= 0) {
+              auroraStore.removeItem(id);
+            } else {
+              auroraStore.updateQuantity(id, nextQuantity);
+            }
+          }
+          if (action === "remove") {
+            auroraStore.removeItem(id);
+          }
+        });
+
+        cartItems?.addEventListener("change", (event) => {
+          const target = event.target;
+          if (!(target instanceof HTMLInputElement)) return;
+          const id = target.dataset.id;
+          if (!id) return;
+          const value = parseInt(target.value, 10);
+          if (Number.isNaN(value) || value <= 0) {
+            auroraStore.removeItem(id);
+          } else {
+            auroraStore.updateQuantity(id, value);
+          }
+        });
+
+        function renderCart(state) {
+          const enriched = state.cart.map((entry) => ({
+            ...PRODUCT_MAP[entry.id],
+            quantity: entry.quantity,
+            total: PRODUCT_MAP[entry.id].price * entry.quantity,
+          }));
+
+          const totalItems = enriched.reduce((acc, item) => acc + item.quantity, 0);
+          const subtotal = enriched.reduce((acc, item) => acc + item.total, 0);
+
+          if (cartCount) cartCount.textContent = String(totalItems);
+          if (cartSummary) {
+            cartSummary.textContent =
+              totalItems === 0
+                ? "0 moments curated"
+                : `${totalItems} ${totalItems === 1 ? "moment curated" : "moments curated"}`;
+          }
+          if (cartSubtotal) cartSubtotal.textContent = formatCurrency(subtotal || 0);
+          if (checkoutTrigger) checkoutTrigger.disabled = totalItems === 0;
+
+          if (totalItems === 0) {
+            cartEmptyState?.classList.remove("hidden");
+            cartItems?.classList.add("hidden");
+            if (cartItems) cartItems.innerHTML = "";
+            return;
+          }
+
+          cartEmptyState?.classList.add("hidden");
+          cartItems?.classList.remove("hidden");
+
+          const rows = enriched
+            .map(
+              (item) => `
+              <div class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/40 p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">${item.series}</p>
+                    <p class="text-sand text-lg">${item.name}</p>
+                    <p class="text-xs text-charcoal-100/60 mt-1">${item.description}</p>
+                  </div>
+                  <button data-action="remove" data-id="${item.id}" class="text-xs uppercase tracking-[0.35em] text-charcoal-100/60 hover:text-sand transition">
+                    Remove
+                  </button>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="inline-flex items-center gap-3 rounded-full border border-charcoal-700 px-3 py-2 text-xs">
+                    <button data-action="decrement" data-id="${item.id}" class="text-sand px-2">−</button>
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      value="${item.quantity}"
+                      data-id="${item.id}"
+                      class="w-12 bg-transparent text-sand text-center focus:outline-none"
+                    />
+                    <button data-action="increment" data-id="${item.id}" class="text-sand px-2">+</button>
+                  </div>
+                  <p class="text-sand text-lg">${formatCurrency(item.total)}</p>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          if (cartItems) cartItems.innerHTML = rows;
+        }
+
+        auroraStore.subscribe(({ cart }) => renderCart({ cart }));
+        renderCart(auroraStore.getState());
+
+        document.querySelectorAll("[data-add-to-cart]").forEach((button) => {
+          button.addEventListener("click", (event) => {
+            const id = event.currentTarget?.dataset.addToCart;
+            if (!id) return;
+            auroraStore.addItem(id);
+            openCart();
+          });
+        });
+
+        const filterButtons = Array.from(document.querySelectorAll(".collection-filter"));
+        const collectionCards = Array.from(document.querySelectorAll(".collection-card"));
+        let activeFilter = "all";
+
+        function applyFilter(filter) {
+          activeFilter = filter;
+          filterButtons.forEach((button) => {
+            const isActive = button.dataset.filter === activeFilter || (activeFilter === "all" && button.dataset.filter === "all");
+            button.setAttribute("data-active", String(isActive));
+          });
+          collectionCards.forEach((card) => {
+            const series = card.dataset.series || "";
+            const visible = activeFilter === "all" || series === activeFilter;
+            card.classList.toggle("hidden", !visible);
+          });
+        }
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const { filter } = button.dataset;
+            if (!filter || filter === activeFilter) return;
+            applyFilter(filter);
+          });
+        });
+
+        applyFilter("all");
+
+        const animatedNodes = document.querySelectorAll(".animate-fade-up");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          animatedNodes.forEach((node) => observer.observe(node));
+        } else {
+          animatedNodes.forEach((node) => node.classList.add("is-visible"));
+        }
+
+        const subscriptionForm = document.getElementById("subscription-form");
+        const subscriptionFeedback = document.getElementById("subscription-feedback");
+
+        subscriptionForm?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const emailInput = document.getElementById("subscription-email");
+          if (!(emailInput instanceof HTMLInputElement)) return;
+          const email = emailInput.value.trim();
+          if (!email) return;
+          try {
+            window.localStorage.setItem("aurora-co-newsletter", email);
+          } catch (_err) {
+            /* optional persistence */
+          }
+          if (subscriptionFeedback) {
+            subscriptionFeedback.textContent = "Auroral dispatch confirmed — watch your horizon.";
+            subscriptionFeedback.classList.remove("text-charcoal-100/60");
+            subscriptionFeedback.classList.add("text-sand");
+          }
+          subscriptionForm.reset();
+          setTimeout(() => {
+            if (!subscriptionFeedback) return;
+            subscriptionFeedback.textContent = "First dispatch ships with next solar wind.";
+            subscriptionFeedback.classList.add("text-charcoal-100/60");
+            subscriptionFeedback.classList.remove("text-sand");
+          }, 2600);
+        });
+      })();
+    </script>
+  </body>
+</html>

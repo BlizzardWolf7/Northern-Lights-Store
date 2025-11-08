@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurora &amp; Co. — Collector Narratives</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: only light;
+      }
+      body {
+        font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .aurora-visualizer {
+        position: absolute;
+        inset: -25vh 0 0 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+        opacity: 0.6;
+      }
+      .aurora-band {
+        position: absolute;
+        width: 140%;
+        left: -20%;
+        height: 45vh;
+        background: radial-gradient(ellipse at center, rgba(119, 205, 190, 0.4), rgba(28, 31, 36, 0));
+        filter: blur(32px);
+        animation: aurora-flow 22s linear infinite;
+        mix-blend-mode: screen;
+      }
+      .aurora-band:nth-child(2) {
+        background: radial-gradient(ellipse at center, rgba(240, 231, 217, 0.32), rgba(28, 31, 36, 0));
+        animation-duration: 28s;
+        animation-delay: -7s;
+      }
+      .aurora-band:nth-child(3) {
+        background: radial-gradient(ellipse at center, rgba(44, 95, 120, 0.35), rgba(28, 31, 36, 0));
+        animation-duration: 32s;
+        animation-delay: -14s;
+      }
+      @keyframes aurora-flow {
+        0% {
+          transform: translateY(10%) rotate(-6deg) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translateY(-8%) rotate(4deg) scale(1.06);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translateY(10%) rotate(-6deg) scale(1);
+          opacity: 0.35;
+        }
+      }
+      .animate-fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .animate-fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: {
+                DEFAULT: "#1c1f24",
+                50: "#f5f7fa",
+                100: "#e6e9ee",
+                200: "#c8ced8",
+                300: "#aab3c2",
+                400: "#838ea4",
+                500: "#5b6986",
+                600: "#44516d",
+                700: "#323d52",
+                800: "#202838",
+                900: "#10121f",
+              },
+              sand: { DEFAULT: "#f0e7d9" },
+              pine: { DEFAULT: "#2f4f4f" },
+            },
+            boxShadow: {
+              aurora: "0 25px 50px -12px rgba(28,31,36,0.45), inset 0 1px 0 rgba(255,255,255,0.12)",
+            },
+            backgroundImage: {
+              "card-texture":
+                "radial-gradient(circle at 10% 20%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 60%)",
+              "grain-overlay":
+                "url('data:image/svg+xml,%3Csvg width=\"1200\" height=\"1200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"n\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"4\" stitchTiles=\"stitch\"/%3E%3CfeColorMatrix type=\"saturate\" values=\"0\"/%3E%3C/filter%3E%3Crect width=\"1200\" height=\"1200\" filter=\"url(%23n)\" opacity=\"0.12\"/%3E%3C/svg%3E')",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-charcoal-900 text-sand antialiased">
+    <div class="relative min-h-screen overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-pine/40"></div>
+      <div class="absolute inset-0 bg-grain-overlay opacity-80"></div>
+      <div class="aurora-visualizer">
+        <span class="aurora-band" style="top:18vh;"></span>
+        <span class="aurora-band" style="top:6vh;"></span>
+        <span class="aurora-band" style="top:30vh;"></span>
+      </div>
+
+      <header class="relative z-10 border-b border-charcoal-700/70">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+          <a href="index.html" class="flex items-center gap-3 text-sand hover:text-sand/80 transition">
+            <span class="h-10 w-10 rounded-full bg-gradient-to-br from-pine to-charcoal shadow-aurora"></span>
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora &amp; Co.</p>
+              <p class="text-lg">Collector Narratives</p>
+            </div>
+          </a>
+          <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.35em] text-charcoal-100">
+            <a href="index.html#catalog" class="hover:text-sand transition">Catalog</a>
+            <a href="index.html#stories" class="hover:text-sand transition">Stories</a>
+            <a href="reserve.html" class="hover:text-sand transition">Reserve</a>
+          </nav>
+          <a
+            href="reserve.html"
+            class="hidden sm:inline-flex px-4 py-2 rounded-full border border-charcoal-500 text-xs uppercase tracking-[0.35em] hover:border-sand transition"
+          >
+            Book a moment
+          </a>
+        </div>
+      </header>
+
+      <main class="relative z-10 pb-24">
+        <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 space-y-8 animate-fade-up">
+          <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Auroral Anthology</p>
+          <h1 class="text-4xl md:text-5xl leading-tight">
+            Twelve voices from the polar night.<br />
+            Stories of ownership, reverence, and light.
+          </h1>
+          <p class="text-charcoal-100/85 max-w-3xl">
+            Our collectors invite the northern lights into observatories, city lofts, and oceanfaring vessels.
+            Each narrative is documented with sensory notes, location telemetry, and emotional resonance logs.
+          </p>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 space-y-10">
+          <div class="grid gap-8 lg:grid-cols-2">
+            <article class="relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <img
+                src="https://images.unsplash.com/photo-1529963183134-61a90db47eaf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1740"
+                alt="Aurora reflecting on fjord waters in Norway"
+                class="w-full h-64 object-cover"
+              />
+              <div class="relative p-8 space-y-4">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #21 — Oslo, Norway</p>
+                <h2 class="text-2xl text-sand">The Fjord Observatory</h2>
+                <p class="text-sm text-charcoal-100/80 leading-relaxed">
+                  “Our boathouse carries the aurora now. When the curtains bow, the water mirrors them twice.
+                  Aurora &amp; Co. tuned the lights to the tides, so each swell matches a solar whisper.”
+                </p>
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100/60">Edition: Lofoten Aria, 11:54</p>
+              </div>
+            </article>
+
+            <article class="relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <img
+                src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1740"
+                alt="Northern lights over snowy Greenlandic landscape"
+                class="w-full h-64 object-cover"
+              />
+              <div class="relative p-8 space-y-4">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #33 — Ilulissat, Greenland</p>
+                <h2 class="text-2xl text-sand">Echoes in the Ice Library</h2>
+                <p class="text-sm text-charcoal-100/80 leading-relaxed">
+                  “The ice library catalogs each auroral harmonic in crystal shelves. The room cools when the lights arrive,
+                  and the resonance microphones play back the sounds of calving glaciers.”
+                </p>
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100/60">Edition: Greenland Echo, 14:08</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid gap-8 lg:grid-cols-3">
+            <article class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up p-8 space-y-4">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #07 — Nuuk, Greenland</p>
+              <h3 class="relative text-2xl text-sand">Heritage Vault Resonance</h3>
+              <p class="relative text-sm text-charcoal-100/80">
+                Idris replays analog reels through restored projectors, letting the aurora flicker with film grain and crew chatter.
+                “I can hear the magnetic hum that guided my grandfather across these ice fields.”
+              </p>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/60">Edition: Analog Resonance, 04:39</p>
+            </article>
+
+            <article class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up p-8 space-y-4">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #44 — Reykjavik, Iceland</p>
+              <h3 class="relative text-2xl text-sand">Solstice Suite Score</h3>
+              <p class="relative text-sm text-charcoal-100/80">
+                Eva syncs her piano to auroral data. “When Pine Silence rises, each key feels like snow on spruce.
+                I now play with the sky, not just for it.”
+              </p>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/60">Edition: Pine Silence, 02:13</p>
+            </article>
+
+            <article class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up p-8 space-y-4">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100">Collector #58 — Svalbard, Norway</p>
+              <h3 class="relative text-2xl text-sand">Vaulted Auroral Garden</h3>
+              <p class="relative text-sm text-charcoal-100/80">
+                “Inside the seed vault annex, our aurora blooms as a living canopy. The crystals refract heritage footage,
+                and the air smells like pine resin every equinox.”
+              </p>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/60">Edition: Frozen Chorus, 07:21</p>
+            </article>
+          </div>
+
+          <div class="grid gap-8 lg:grid-cols-[1.2fr,0.8fr] items-center">
+            <div class="relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <img
+                src="https://images.unsplash.com/photo-1507272931001-fc06c17e4f43?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=774"
+                alt="Camera crew capturing aurora on snowy ridge"
+                class="w-full h-72 object-cover"
+              />
+              <div class="relative p-8 space-y-3">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Field Log — Lofoten, Norway</p>
+                <h3 class="text-2xl text-sand">Crew Reflection: Night 312</h3>
+                <p class="text-sm text-charcoal-100/80">
+                  “We anchored three holographic rigs to the ridge. Solar winds peaked at KP7, and the aurora braided with sea spray.
+                  We cried, quietly, before we pressed record.”
+                </p>
+              </div>
+            </div>
+            <div class="space-y-6 animate-fade-up">
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Join the constellation</p>
+              <h3 class="text-3xl text-sand">Tell your auroral story next</h3>
+              <p class="text-charcoal-100/80">
+                Book a reservation and our curators will align capture windows with your senses. Choose between immersion in Oslo,
+                Reykjavik, or a remote holo-link experience.
+              </p>
+              <a
+                href="reserve.html"
+                class="inline-flex px-6 py-3 rounded-full bg-sand text-charcoal-900 text-sm uppercase tracking-[0.35em] hover:bg-pine/70 hover:text-sand transition shadow-lg shadow-charcoal/40"
+              >
+                Reserve your moment
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="relative z-10 border-t border-charcoal-800 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-charcoal-100/70">
+          <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora &amp; Co.</p>
+          <div class="flex gap-6">
+            <a href="index.html#about" class="hover:text-sand transition">About</a>
+            <a href="reserve.html" class="hover:text-sand transition">Reserve</a>
+            <a href="index.html#subscription" class="hover:text-sand transition">Subscribe</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const animatedNodes = document.querySelectorAll(".animate-fade-up");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        animatedNodes.forEach((node) => observer.observe(node));
+      } else {
+        animatedNodes.forEach((node) => node.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>
+
+

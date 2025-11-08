@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurora &amp; Co. — Reserve Your Moment</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: only light;
+      }
+      body {
+        font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .aurora-visualizer {
+        position: absolute;
+        inset: -20vh 0 0 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+        opacity: 0.55;
+      }
+      .aurora-band {
+        position: absolute;
+        width: 140%;
+        left: -20%;
+        height: 42vh;
+        background: radial-gradient(ellipse at center, rgba(63, 143, 98, 0.4), rgba(16, 18, 31, 0));
+        filter: blur(32px);
+        animation: aurora-flow 24s linear infinite;
+        mix-blend-mode: screen;
+      }
+      .aurora-band:nth-child(2) {
+        background: radial-gradient(ellipse at center, rgba(240, 231, 217, 0.35), rgba(16, 18, 31, 0));
+        animation-duration: 28s;
+        animation-delay: -8s;
+      }
+      .aurora-band:nth-child(3) {
+        background: radial-gradient(ellipse at center, rgba(44, 95, 120, 0.38), rgba(16, 18, 31, 0));
+        animation-duration: 32s;
+        animation-delay: -14s;
+      }
+      @keyframes aurora-flow {
+        0% {
+          transform: translateY(10%) rotate(-5deg) scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(-10%) rotate(6deg) scale(1.07);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translateY(10%) rotate(-5deg) scale(1);
+          opacity: 0.3;
+        }
+      }
+      .animate-fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .animate-fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: {
+                DEFAULT: "#1c1f24",
+                100: "#e6e9ee",
+                500: "#5b6986",
+                700: "#323d52",
+                900: "#10121f",
+              },
+              sand: { DEFAULT: "#f0e7d9" },
+              pine: { DEFAULT: "#2f4f4f" },
+            },
+            boxShadow: {
+              aurora: "0 25px 50px -12px rgba(28,31,36,0.45), inset 0 1px 0 rgba(255,255,255,0.12)",
+            },
+            backgroundImage: {
+              "card-texture":
+                "radial-gradient(circle at 10% 20%, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 60%)",
+              "grain-overlay":
+                "url('data:image/svg+xml,%3Csvg width=\"1200\" height=\"1200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"n\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"4\" stitchTiles=\"stitch\"/%3E%3CfeColorMatrix type=\"saturate\" values=\"0\"/%3E%3C/filter%3E%3Crect width=\"1200\" height=\"1200\" filter=\"url(%23n)\" opacity=\"0.12\"/%3E%3C/svg%3E')",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-charcoal-900 text-sand antialiased">
+    <div class="relative min-h-screen overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-pine/35"></div>
+      <div class="absolute inset-0 bg-grain-overlay opacity-70"></div>
+      <div class="aurora-visualizer">
+        <span class="aurora-band" style="top:16vh;"></span>
+        <span class="aurora-band" style="top:4vh;"></span>
+        <span class="aurora-band" style="top:28vh;"></span>
+      </div>
+
+      <header class="relative z-10 border-b border-charcoal-700/60 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+          <a href="index.html" class="flex items-center gap-3 text-sand hover:text-sand/80 transition">
+            <span class="h-10 w-10 rounded-full bg-gradient-to-br from-pine to-charcoal shadow-aurora"></span>
+            <div>
+              <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora &amp; Co.</p>
+              <p class="text-lg">Reserve Your Moment</p>
+            </div>
+          </a>
+          <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.35em] text-charcoal-100">
+            <a href="index.html#catalog" class="hover:text-sand transition">Catalog</a>
+            <a href="narratives.html" class="hover:text-sand transition">Narratives</a>
+            <a href="#tiers" class="hover:text-sand transition">Tiers</a>
+          </nav>
+          <a
+            href="mailto:hello@aurora.co"
+            class="hidden sm:inline-flex px-4 py-2 rounded-full border border-charcoal-500 text-xs uppercase tracking-[0.35em] hover:border-sand transition"
+          >
+            Concierge
+          </a>
+        </div>
+      </header>
+
+      <main class="relative z-10 pb-24">
+        <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid lg:grid-cols-[1.1fr,0.9fr] gap-12 items-start">
+          <div class="space-y-8 animate-fade-up">
+            <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Auroral Reservation</p>
+            <h1 class="text-4xl md:text-5xl leading-tight">
+              Secure your moment under<br />
+              the northern lights.
+            </h1>
+            <p class="text-charcoal-100/80">
+              Share your vision and our curators will align capture windows, immersion kits, and sensory accompaniments.
+              We design each delivery in conversation with the land, the weather, and your story.
+            </p>
+            <div class="rounded-3xl border border-charcoal-700 bg-charcoal-900/70 backdrop-blur-xl p-8 shadow-aurora space-y-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Current Forecast Snapshot</p>
+                <p class="text-3xl text-sand mt-3">KP 6.1 — Dynamic curtains over Tromsø</p>
+                <p class="text-sm text-charcoal-100/75 mt-2">
+                  Optimal viewing window between 22:45 and 01:10 CET. Ion flux stable; solar wind speed 540 km/s.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-4 text-xs uppercase tracking-[0.35em] text-charcoal-100/70">
+                <span class="inline-flex items-center gap-2">
+                  <span class="block w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                  Polar Heritage Pact honored
+                </span>
+                <span class="inline-flex items-center gap-2">
+                  <span class="block w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                  Crystal archive encoding
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative animate-fade-up">
+            <div class="absolute inset-0 blur-3xl bg-gradient-to-br from-charcoal/40 via-pine/35 to-sand/25 rounded-3xl"></div>
+            <form
+              id="reserve-form"
+              class="relative space-y-6 rounded-3xl border border-charcoal-700 bg-charcoal-900/70 backdrop-blur-xl p-8 shadow-aurora"
+            >
+              <div class="space-y-3">
+                <label for="collector-name" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Name</label>
+                <input
+                  id="collector-name"
+                  name="collector-name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="w-full rounded-full border border-charcoal-700 bg-charcoal-900/60 px-5 py-3 text-sm text-sand placeholder:text-charcoal-100/40 focus:border-sand focus:outline-none focus:ring-2 focus:ring-sand/30 transition"
+                />
+              </div>
+              <div class="space-y-3">
+                <label for="collector-email" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Contact</label>
+                <input
+                  id="collector-email"
+                  name="collector-email"
+                  type="email"
+                  required
+                  placeholder="you@aurora.watch"
+                  class="w-full rounded-full border border-charcoal-700 bg-charcoal-900/60 px-5 py-3 text-sm text-sand placeholder:text-charcoal-100/40 focus:border-sand focus:outline-none focus:ring-2 focus:ring-sand/30 transition"
+                />
+              </div>
+              <div class="space-y-3">
+                <label for="collection-interest" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Collection Interest</label>
+                <select
+                  id="collection-interest"
+                  name="collection-interest"
+                  required
+                  class="w-full rounded-full border border-charcoal-700 bg-charcoal-900/60 px-5 py-3 text-sm text-sand focus:border-sand focus:outline-none focus:ring-2 focus:ring-sand/30 transition"
+                >
+                  <option value="">Select a series</option>
+                  <option value="Arctic Rise">Arctic Rise</option>
+                  <option value="Solar Whispers">Solar Whispers</option>
+                  <option value="Heritage Vault">Heritage Vault</option>
+                  <option value="Ion Veils">Ion Veils</option>
+                  <option value="Custom Capture">Custom capture</option>
+                </select>
+              </div>
+              <div class="space-y-3">
+                <label for="preferred-date" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Preferred Window</label>
+                <input
+                  id="preferred-date"
+                  name="preferred-date"
+                  type="date"
+                  required
+                  class="w-full rounded-full border border-charcoal-700 bg-charcoal-900/60 px-5 py-3 text-sm text-sand focus:border-sand focus:outline-none focus:ring-2 focus:ring-sand/30 transition"
+                />
+              </div>
+              <div class="space-y-3">
+                <label for="experience-notes" class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Experience Notes</label>
+                <textarea
+                  id="experience-notes"
+                  name="experience-notes"
+                  rows="4"
+                  placeholder="Tell us about the emotions you want to evoke, location preferences, or guests joining you."
+                  class="w-full rounded-3xl border border-charcoal-700 bg-charcoal-900/60 px-5 py-3 text-sm text-sand placeholder:text-charcoal-100/40 focus:border-sand focus:outline-none focus:ring-2 focus:ring-sand/30 transition resize-none"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full px-6 py-3 rounded-full bg-sand text-charcoal-900 text-sm uppercase tracking-[0.35em] hover:bg-pine/70 hover:text-sand transition shadow-lg shadow-charcoal/40"
+              >
+                Submit reservation
+              </button>
+              <p id="reserve-feedback" class="text-xs uppercase tracking-[0.35em] text-charcoal-100/60">
+                Concierge response within 12 hours.
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <section id="tiers" class="max-w-6xl mx-auto px-6 space-y-12">
+          <div class="grid gap-8 lg:grid-cols-3">
+            <div class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/70 p-8 shadow-aurora animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100">Tier I</p>
+              <h2 class="relative text-2xl text-sand mt-3">Atelier Prelude</h2>
+              <p class="relative text-sm text-charcoal-100/80 mt-4">
+                Private preview in our Oslo atelier with multisensory immersion, curated tasting flight, and live auroral forecast briefing.
+              </p>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/60 mt-6">Includes: 1 edition, immersion kit</p>
+            </div>
+
+            <div class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/70 p-8 shadow-aurora animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100">Tier II</p>
+              <h2 class="relative text-2xl text-sand mt-3">Polar Field Immersion</h2>
+              <p class="relative text-sm text-charcoal-100/80 mt-4">
+                Travel with our capture team to Tromsø or Lofoten. Includes on-site sensory design, real-time capture participation,
+                and archival access for 48 hours.
+              </p>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/60 mt-6">Includes: 2 editions, vault storage</p>
+            </div>
+
+            <div class="relative rounded-3xl border border-charcoal-700 bg-charcoal-900/70 p-8 shadow-aurora animate-fade-up">
+              <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100">Tier III</p>
+              <h2 class="relative text-2xl text-sand mt-3">Celestial Commission</h2>
+              <p class="relative text-sm text-charcoal-100/80 mt-4">
+                Bespoke capture mission with extended crew, custom score, and crystal archive encoding.
+                Ideal for legacy collections or institutional installations.
+              </p>
+              <p class="relative text-xs uppercase tracking-[0.35em] text-charcoal-100/60 mt-6">Includes: 4 editions, custodial vault</p>
+            </div>
+          </div>
+
+          <div class="relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900/70 shadow-aurora animate-fade-up">
+            <div class="absolute inset-0 bg-card-texture mix-blend-soft-light"></div>
+            <div class="grid lg:grid-cols-[1.2fr,0.8fr] items-stretch">
+              <div class="p-10 space-y-6">
+                <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Documented Capture</p>
+                <h3 class="text-3xl text-sand">Behind the lens — Greenland mission</h3>
+                <p class="text-sm text-charcoal-100/80 leading-relaxed">
+                  Our crew traversed the Ilulissat icefjord to align magnetic instruments with calving cycles. Each snapshot was layered
+                  with lidar depth maps and binaural microphones buried under snow. You will receive both the luminous recording and the heartbeat of the landscape.
+                </p>
+                <div class="flex flex-wrap gap-4 text-xs uppercase tracking-[0.35em] text-charcoal-100/70">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="block w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    4D soundscape capture
+                  </span>
+                  <span class="inline-flex items-center gap-2">
+                    <span class="block w-2 h-2 rounded-full bg-sand animate-pulse"></span>
+                    Thermal drone overlays
+                  </span>
+                </div>
+              </div>
+              <div class="relative h-80 lg:h-auto">
+                <img
+                  src="https://images.unsplash.com/photo-1563547257011-054b1054e185?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1742"
+                  alt="Aurora above icy Greenland landscape with researchers"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-charcoal-900/90 via-charcoal-900/50 to-transparent p-6 text-sm text-charcoal-100/70">
+                  Documented: Greenland Echo mission log, KP 7.2, -18°C ambient.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="relative z-10 border-t border-charcoal-800 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-charcoal-100/70">
+          <div>
+            <p class="text-xs uppercase tracking-[0.35em] text-charcoal-100">Aurora &amp; Co.</p>
+            <p class="text-charcoal-100/70">© 2025 Aurora &amp; Co. All celestial rights reserved.</p>
+          </div>
+          <div class="flex gap-6">
+            <a href="index.html#about" class="hover:text-sand transition">About</a>
+            <a href="narratives.html" class="hover:text-sand transition">Narratives</a>
+            <a href="index.html#subscription" class="hover:text-sand transition">Subscribe</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const reserveForm = document.getElementById("reserve-form");
+      const reserveFeedback = document.getElementById("reserve-feedback");
+
+      reserveForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(reserveForm);
+        const name = data.get("collector-name") || "collector";
+        reserveFeedback.textContent = `Auroral concierge engaged, ${name}.`;
+        reserveFeedback.classList.remove("text-charcoal-100/60");
+        reserveFeedback.classList.add("text-sand");
+        reserveForm.reset();
+        setTimeout(() => {
+          reserveFeedback.textContent = "Concierge response within 12 hours.";
+          reserveFeedback.classList.add("text-charcoal-100/60");
+          reserveFeedback.classList.remove("text-sand");
+        }, 2600);
+      });
+
+      const animatedNodes = document.querySelectorAll(".animate-fade-up");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        animatedNodes.forEach((node) => observer.observe(node));
+      } else {
+        animatedNodes.forEach((node) => node.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>
+
+
